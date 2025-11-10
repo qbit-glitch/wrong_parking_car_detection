@@ -1,0 +1,63 @@
+# EfficientDet Configuration for Wrong Parking Vehicle Detection
+
+# Model configuration
+model:
+  num_classes: 2  # Background + Wrongly Parked Vehicle
+  pretrained: true
+  model_size: 'd0'  # Options: 'd0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7'
+  use_attention: false
+  attention_type: 'cbam'  # Options: 'cbam', 'se'
+
+# Training configuration
+num_epochs: 100
+batch_size: 8
+num_workers: 4
+image_size: [640, 640]
+
+# Data augmentation
+augmentation:
+  horizontal_flip_prob: 0.5
+  rotation_limit: 15
+  brightness_limit: 0.2
+  contrast_limit: 0.2
+  saturation_limit: 0.2
+  hue_shift_limit: 10
+  blur_limit: 3
+  noise_std_limit: 0.1
+
+# Optimizer configuration
+optimizer:
+  type: 'adamw'  # Options: 'adam', 'adamw', 'sgd'
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  momentum: 0.9  # Only for SGD
+  kwargs: {}
+
+# Learning rate scheduler
+scheduler:
+  type: 'cosine'  # Options: 'cosine', 'step', 'plateau', 'multistep', 'exponential', 'none'
+  kwargs:
+    T_max: 100
+    eta_min: 0
+
+# Early stopping
+early_stopping:
+  enabled: true
+  monitor: 'val_loss'
+  patience: 10
+  min_delta: 0.0
+  mode: 'min'
+
+# Checkpoint configuration
+checkpoint:
+  monitor: 'val_loss'
+  mode: 'min'
+  save_best_only: true
+
+# TensorBoard logging
+tensorboard:
+  enabled: true
+
+# Dataset configuration
+annotations_file: null  # Set path to annotations file if using COCO format
+
