@@ -181,6 +181,12 @@ class WrongParkingDataset(Dataset):
         
         # Load image
         image_path = self.data_dir / image_info['file_name']
+        if not image_path.exists():
+            alt_path = self.data_dir / 'images' / image_info['file_name']
+            if alt_path.exists():
+                image_path = alt_path
+            else:
+                raise FileNotFoundError(f"Image file not found: {image_info['file_name']} in {self.data_dir}")
         image = np.array(Image.open(image_path).convert('RGB'))
         
         # Get annotations

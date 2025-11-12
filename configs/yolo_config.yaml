@@ -65,5 +65,5 @@ tensorboard:
   enabled: true
 
 # Dataset configuration
-annotations_file: null  # Set path to annotations file if using COCO format
+annotations_file: data/processed/vehicles_coco/train/annotations.json  # Set path to annotations file if using COCO format
 
